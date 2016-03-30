@@ -3,7 +3,7 @@
   - Single-Part Containers
   - Multi-Part Containers
 
-2. Using the Framework
+2. Using the Data Migrator Framework
   - Container Types
   - Extending Container Types
   - Exporting Data (Creating Containers)
@@ -75,7 +75,7 @@ The file containing the *Content*- and *ApplicationHeaders* is called the *main 
 <br>
 
 
-# 2. Using the Framework
+# 2. Using the Data Migrator Framework
 This section provides you all neccessary information to start working with the Data Migrator framework. Containers created by the Data Migrator framework are called *migration containers*. Each of these consists of two logical units: The header-section describing the container’s contents and the body containing the actual migration data.
 
 ## Container Types
