@@ -1,17 +1,54 @@
-# Table of Contents
-1. [Container Format](#1-container-format)
-  - [Single-Part Containers](#single-part-containers)
-  - [Multi-Part Containers](#multi-part-containers)
+# This wiki page is still under construction!
 
-2. [Using the Data Migrator Framework](#2-using-the-data-migrator-framework)
+***
+
+
+# Table of Contents
+1. [How to use the Data Migrator](#1-how-to-use-the-data-migrator)
+  - [The Basics](#the-basics)
   - [Container Types](#container-types)
   - [Extending Container Types](#extending-container-types)
   - [Exporting Data (Creating Containers)](#exporting-data-creating-containers)
   - [Importing Data (Extracting Data From Containers)](#importing-data-extracting-data-from-containers)
 
+2. [Container Format Specification](#2-container-format-specification)
+  - [Single-Part Containers](#single-part-containers)
+  - [Multi-Part Containers](#multi-part-containers)
+
+
 <br>
-# 1. Container Format
-This section is important if you want to want to work with [migration containers](#1.-container-format) outside the Data Migrator framework. It provides all neccessary information to properly serialize *migration containers* and how to access their contents.
+
+# 1. How to use the Data Migrator
+This section provides you with all neccessary information to start using the Data Migrator framework. Start reading here 
+if you are new to this framework. Note that even though the Data Migrator currently only runs on Windows platforms, you can still perform migrations targeting non-Windows environments as long as you have access to the desired data-source from a Windows machine running the Data Migrator (e.g. SMB, HTTP, etc.).
+
+## The Basics
+With the Data Migrator you can create and access so called *migration containers*. Each of these consists of two logical units: 
+
+1. The header-section describing the container’s contents and providing important meta-information cruicial to the migration procedure.
+2. The body containing the actual data to be migrated.
+
+That's all you need to know if you want to use migration containers with the Data Migrator only. If you are planning to 
+access or even create migration containers outside the Data Migrator itself, you will need to make yourself familiar with the  container's specifications. See the second part of this wiki: [Container Format Specification](#2-container-format-specification) for more details.
+
+### Container Types
+The Data Migrator provides two basic types of *migration containers*:
+
+1. File Containers
+2. and DirectoryContainers
+
+
+### Extending Container Types
+## Exporting Data (Creating Containers)
+## Importing Data (Extracting Data From Containers)
+
+
+<br>
+<br>
+
+
+# 2. Container Format Specification
+This section is important if you want to want to work with [migration containers](#container-types) outside the Data Migrator framework. It provides all neccessary information to properly serialize *migration containers* and how to access their contents.
 
 ## Single-Part Containers
 The following figure depicts the basic structure of an unparted migration container, which is represented by a single physical file: 
@@ -69,16 +106,3 @@ The partition of migration containers must follow a few simple rules in order to
 
 **Why is that?**
 The file containing the *Content*- and *ApplicationHeaders* is called the *main part*, since it provides all required information to process the container. It always has the part number 0 and does not have any numbers in its file extension. In cases where an extremely low file size is chosen, the main part does not have a body, because it did not fit. Then the content is simply put into the next container file. All other parts except the *main part* are called *related parts*. In contrast to the *main part* their file extension always contains a part number. From the technical point of view this actually not required, since the number is also contained inside the *StartHeader*. However it makes non-programmatic management of parted containers easier and thus increases usability when the part number is exposed. The presence of the *StartHeader* in each file is required for several reasons. First of all it allows to identify a file as part of a certain container by its *ContainerID*. The part number allows to arrange and read all parts in the correct order and the MD5 hash allows to determine corruption of data for each part individually. This also reduces the effort of troubleshooting, because it allows narrowing down the number of faulty parts.
-
-
-<br>
-<br>
-
-
-# 2. Using the Data Migrator Framework
-This section provides you all neccessary information to start working with the Data Migrator framework. Containers created by the Data Migrator framework are called *migration containers*. Each of these consists of two logical units: The header-section describing the container’s contents and the body containing the actual migration data.
-
-## Container Types
-### Extending Container Types
-## Exporting Data (Creating Containers)
-## Importing Data (Extracting Data From Containers)
