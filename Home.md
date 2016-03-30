@@ -14,11 +14,40 @@
 This section is important if you want to want to work with MigrationContainers outside the Data Migrator framework. It provides all neccessary information to properly serialize MigrationContainers and how to access their contents.
 
 # 2. Container Format
-This section provides you all neccessary information to start working with the Data Migrator framework.
+This section provides you all neccessary information to start working with the Data Migrator framework. Containers created by the Data Migrator framework are called *MigrationContainers*. Each of these consists of two logical units: The header-section describing the container’s contents and the body containing the actual migration data.
 
 ## Single-Part Containers
+The following figure depicts the basic structure of an unparted migration container, which is represented by a single physical file: 
+
+<br>
 
 ![single part format](http://s27.postimg.org/i82nwkrkz/single_part_format.png)
+
+<br>
+
+|Header Name| Description |
+|:-----------|------------|
+| StartHeader | The StartHeader serves as entry point to the container. It provides all necessary information to initiate further processing.|
+| ContentHeader | Provides all required information for retrieval and restoration of thecontainer’s contents. It holds the content’s meta data - This is whereall file attributes and directory hierarchies are stored.|
+| ApplicationHeader | The ApplicationHeaders are optional. A container may hold an arbitrary number of these, however they always must be located in between the ContentHeader and the body. The ApplicationHeaders are meant to contain additional information which is not directly related to the content, but still required for the proper integration of data into the target system - This is where all account related information are stored. |
+| Body | Contains all the binary data to be carried. It does not contain any meta data - This is where all files and versions are stored |
+
+<br>
+
+The Start- and ContentHeader contain a set of predefined fields, which serve to provide all necessary information to properly process and interpret the container’s content. All implementations of the migration container must strictly comply with these:
+
+|Field Name| Description |
+|:-----------|------------|
+|MagicNumbers| A fixed byte sequence, positioned at the very beginning of the container.|
+|Md5Hash| Contains the the calculated MD5 hash of the entire container file excluding the MagicNumbers and of course the hash itself.|
+|ContainerID| A byte sequence uniquely identifying a migration container.|
+|PartNumber| The part number of the current container file.|
+|Parts| The number of files a container consists of.|
+|NextHeaderLength| The length of the subsequent header.|
+|ContentLength| The length of the associated content inside the container’s body.|
+|ContentOffset| The content’s distance to the body’s start position.|
+|OriginalName| The original identifier that was used for the content on the source system.|
+
 
 ## Multi-Part Containers
 
