@@ -11,10 +11,7 @@
 
 <br>
 # 1. Container Format
-This section is important if you want to want to work with MigrationContainers outside the Data Migrator framework. It provides all neccessary information to properly serialize MigrationContainers and how to access their contents.
-
-# 2. Container Format
-This section provides you all neccessary information to start working with the Data Migrator framework. Containers created by the Data Migrator framework are called *MigrationContainers*. Each of these consists of two logical units: The header-section describing the container’s contents and the body containing the actual migration data.
+This section is important if you want to want to work with [migration containers](2. Container Format) outside the Data Migrator framework. It provides all neccessary information to properly serialize *migration containers* and how to access their contents.
 
 ## Single-Part Containers
 The following figure depicts the basic structure of an unparted migration container, which is represented by a single physical file: 
@@ -34,7 +31,7 @@ The following figure depicts the basic structure of an unparted migration contai
 
 <br>
 
-The Start- and ContentHeader contain a set of predefined fields, which serve to provide all necessary information to properly process and interpret the container’s content. All implementations of the migration container must strictly comply with these:
+The *Start*- and *ContentHeader* contain a set of predefined fields, which serve to provide all necessary information to properly process and interpret the container’s content. All implementations of the migration container must strictly comply with these:
 
 |Field Name| Description |
 |:-----------|------------|
@@ -51,8 +48,11 @@ The Start- and ContentHeader contain a set of predefined fields, which serve to 
 <br>
 
 The *MagicNumbers* are used for distinct and quick identification of a container file without being forced to analyse thee entire binary structure. The *Md5Hash* is used to detect corruptions to the container file. The *ContainerID* , *PartNumber* and *Parts* fields are required for parted container files to associate all related parts. This also makes
-the container immune to errors based to corrupted file names. The fields *NextHeaderLength*, *ContentLength* and *ContentOffset* are required for (de-)serialization and content allocation. For more information on these please refer to [section 4.3 Serialization of my thesis](add link).
+the container immune to errors based to corrupted file names. The fields *NextHeaderLength*, *ContentLength* and *ContentOffset* are required for (de-)serialization and content allocation. For more information on these please refer to [section 4.3 Serialization of my thesis](https://drive.google.com/open?id=0B_-vg-Ca4cDReUQ5LTZvWk0zemc).
 
 ## Multi-Part Containers
 
 ![multipart format](http://s8.postimg.org/co6e8ljdx/multipart_format.png)
+
+# 2. Container Format
+This section provides you all neccessary information to start working with the Data Migrator framework. Containers created by the Data Migrator framework are called *migration containers*. Each of these consists of two logical units: The header-section describing the container’s contents and the body containing the actual migration data.
