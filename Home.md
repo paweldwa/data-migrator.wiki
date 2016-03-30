@@ -48,6 +48,10 @@ The Start- and ContentHeader contain a set of predefined fields, which serve to 
 |ContentOffset| The content’s distance to the body’s start position.|
 |OriginalName| The original identifier that was used for the content on the source system.|
 
+<br>
+
+The *MagicNumbers* are used for distinct and quick identification of a container file without being forced to analyse thee entire binary structure. The *Md5Hash* is used to detect corruptions to the container file. The *ContainerID* , *PartNumber* and *Parts* fields are required for parted container files to associate all related parts. This also makes
+the container immune to errors based to corrupted file names. The fields *NextHeaderLength*, *ContentLength* and *ContentOffset* are required for (de-)serialization and content allocation. For more information on these please refer to [section 4.3 Serialization of my thesis](add link).
 
 ## Multi-Part Containers
 
