@@ -20,7 +20,9 @@
 
 # 1. How to use the Data Migrator
 This section provides you with all neccessary information to start using the Data Migrator framework. Start reading here 
-if you are new to this framework. Note that even though the Data Migrator currently only runs on Windows platforms, you can still perform migrations targeting non-Windows environments as long as you have access to the desired data-source from a Windows machine running the Data Migrator (e.g. SMB, HTTP, etc.).
+if you are new to this framework. Note that even though the Data Migrator currently only runs on Windows platforms, **you can still perform migrations targeting non-Windows environments**. 
+
+**How?** Access your data remotely (e.g. SMB, HTTP, etc.) through a Windows machine running the Data Migrator and export the container's contents to the target system.
 
 ## The Basics
 With the Data Migrator you can create and access so called *migration containers*. Each of these consists of two logical units: 
