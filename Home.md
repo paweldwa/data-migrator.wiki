@@ -64,8 +64,11 @@ The partition of migration containers must follow a few simple rules in order to
 2. Every subsequent file with a part number greater than 1 must also have a *StartHeader* to be uniquely identified.
 3. Content that does not entirely fit into a container file must be continued in the subsequent container file.
 
-# 2. Using the Framework
-This section provides you all neccessary information to start working with the Data Migrator framework. Containers created by the Data Migrator framework are called *migration containers*. Each of these consists of two logical units: The header-section describing the container’s contents and the body containing the actual migration data.
-
 **Why is that?**
 The file containing the *Content*- and *ApplicationHeaders* is called the *main part*, since it provides all required information to process the container. It always has the part number 0 and does not have any numbers in its file extension. In cases where an extremely low file size is chosen, the main part does not have a body, because it did not fit. Then the content is simply put into the next container file. All other parts except the *main part* are called *related parts*. In contrast to the *main part* their file extension always contains a part number. From the technical point of view this actually not required, since the number is also contained inside the *StartHeader*. However it makes non-programmatic management of parted containers easier and thus increases usability when the part number is exposed. The presence of the *StartHeader* in each file is required for several reasons. First of all it allows to identify a file as part of a certain container by its *ContainerID*. The part number allows to arrange and read all parts in the correct order and the MD5 hash allows to determine corruption of data for each part individually. This also reduces the effort of troubleshooting, because it allows narrowing down the number of faulty parts.
+
+
+
+
+# 2. Using the Framework
+This section provides you all neccessary information to start working with the Data Migrator framework. Containers created by the Data Migrator framework are called *migration containers*. Each of these consists of two logical units: The header-section describing the container’s contents and the body containing the actual migration data.
