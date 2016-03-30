@@ -1,5 +1,5 @@
 # Table of Contents
-1. Container Format
+1. [Container Format](#1. Container Format)
   - Single-Part Containers
   - Multi-Part Containers
 
@@ -11,7 +11,7 @@
 
 <br>
 # 1. Container Format
-This section is important if you want to want to work with [migration containers](2. Container Format) outside the Data Migrator framework. It provides all neccessary information to properly serialize *migration containers* and how to access their contents.
+This section is important if you want to want to work with [migration containers](#1. Container Format) outside the Data Migrator framework. It provides all neccessary information to properly serialize *migration containers* and how to access their contents.
 
 ## Single-Part Containers
 The following figure depicts the basic structure of an unparted migration container, which is represented by a single physical file: 
@@ -54,5 +54,5 @@ the container immune to errors based to corrupted file names. The fields *NextHe
 
 ![multipart format](http://s8.postimg.org/co6e8ljdx/multipart_format.png)
 
-# 2. Container Format
+# 2. Using the Framework
 This section provides you all neccessary information to start working with the Data Migrator framework. Containers created by the Data Migrator framework are called *migration containers*. Each of these consists of two logical units: The header-section describing the container’s contents and the body containing the actual migration data.
