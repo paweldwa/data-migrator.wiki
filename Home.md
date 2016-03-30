@@ -94,7 +94,7 @@ the container immune to errors based to corrupted file names. The fields *NextHe
 <br>
 
 ## Multi-Part Containers
-Due to the limitations of file systems or network transport a migration container may need to be split into chunks. When a migration container exceeds the maximal allowed file size it must be split into several files. The following picture illustrates how this is accomplished:
+Due to the limitations of file systems or network transport a migration container may need to be split into chunks. When a migration container exceeds the maximum allowed file size it must be split into several files. The following picture illustrates how this is accomplished:
 
 <br>
 
@@ -102,7 +102,7 @@ Due to the limitations of file systems or network transport a migration containe
 
 The partition of migration containers must follow a few simple rules in order to preserve its functionality:
 
-1. All headers including the *ApplicationHeaders* must fit into a single file. This means, that the maximal allowed header size must not be smaller than the overall length of these headers.
+1. All headers including the *ApplicationHeaders* must fit into a single file. This means, that the maximum allowed header size must not be smaller than the overall length of these headers.
 2. Every subsequent file with a part number greater than 1 must also have a *StartHeader* to be uniquely identified.
 3. Content that does not entirely fit into a container file must be continued in the subsequent container file.
 
