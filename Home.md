@@ -1,13 +1,13 @@
 # Table of Contents
-1. [Container Format](#1. Container Format)
-  - Single-Part Containers
-  - Multi-Part Containers
+1. [Container Format](#1-container-format)
+  - [Single-Part Containers](#single-part-containers)
+  - [Multi-Part Containers](#multi-part-containers)
 
-2. Using the Data Migrator Framework
-  - Container Types
-  - Extending Container Types
-  - Exporting Data (Creating Containers)
-  - Importing Data (Extracting Data From Containers)
+2. [Using the Data Migrator Framework](#2-using-the-data-migrator-framework)
+  - [Container Types](#container-types)
+  - [Extending Container Types](#extending-container-types)
+  - [Exporting Data (Creating Containers)](#exporting-data-creating-containers)
+  - [Importing Data (Extracting Data From Containers)](#importing-data-extracting-data-from-containers)
 
 <br>
 # 1. Container Format
@@ -38,7 +38,7 @@ The *Start*- and *ContentHeader* contain a set of predefined fields, which serve
 |Field Name| Description |
 |:-----------|------------|
 |MagicNumbers| A fixed byte sequence, positioned at the very beginning of the container.|
-|Md5Hash| Contains the the calculated MD5 hash of the entire container file excluding the MagicNumbers and of course the hash itself.|
+|Md5Hash| Contains the the calculated MD5 hash of the entire container file excluding the *MagicNumbers* and of course the hash itself.|
 |ContainerID| A byte sequence uniquely identifying a migration container.|
 |PartNumber| The part number of the current container file.|
 |Parts| The number of files a container consists of.|
