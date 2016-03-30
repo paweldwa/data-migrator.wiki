@@ -11,7 +11,7 @@
 
 <br>
 # 1. Container Format
-This section is important if you want to want to work with [migration containers](#1. Container Format) outside the Data Migrator framework. It provides all neccessary information to properly serialize *migration containers* and how to access their contents.
+This section is important if you want to want to work with [migration containers](#1.-container-format) outside the Data Migrator framework. It provides all neccessary information to properly serialize *migration containers* and how to access their contents.
 
 ## Single-Part Containers
 The following figure depicts the basic structure of an unparted migration container, which is represented by a single physical file: 
