@@ -13,7 +13,7 @@ Any CONTAINERTYPE derived from MigrationContainer can be configured as follows i
 Any CONTAINERTYPE configuration requires a dedicated configuration section to be declared:
 
     <section name="CONTAINERTYPE"
-    type="Teamplace.Administration.MigrationContainer.Configuration.ContainerConfiguration, Teamplace.Administration.MigrationContainer" />
+    type="Pawod.MigrationContainer.Configuration.ContainerConfiguration, Pawod.MigrationContainer" />
 
 Test Data Setup
 
