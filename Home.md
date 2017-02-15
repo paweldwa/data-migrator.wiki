@@ -1,8 +1,3 @@
-# This wiki page is still under construction!
-
-***
-
-
 # Table of Contents
 1. [How to use the Data Migrator](#1-how-to-use-the-data-migrator)
   - [The Basics](#the-basics)
@@ -41,9 +36,16 @@ The Data Migrator provides two basic types of *migration containers*:
 
 
 ### Extending Container Types
+
+**TODO**
+
 ## Exporting Data (Creating Containers)
+
+**TODO**
+
 ## Importing Data (Extracting Data From Containers)
 
+**TODO**
 
 <br>
 <br>
