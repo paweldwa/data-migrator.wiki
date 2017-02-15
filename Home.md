@@ -1,111 +1,143 @@
 # Table of Contents
-1. [How to use MigrationContainer](#1-how-to-use-migrationcontainer)
-  - [Basics](#11basics)
-  - [Container Types](#12container-types)
-  - [Extending Container Types](#13extending-container-types)
-  - [Exporting Data (Creating Containers)](#14xporting-data-creating-containers)
-  - [Importing Data (Extracting Data From Containers)](#15importing-data-extracting-data-from-containers)
 
-2. [Container Format Specification](#2-container-format-specification)
-  - [Single-Part Containers](#single-part-containers)
-  - [Multi-Part Containers](#multi-part-containers)
+1. [About MigrationContainer](#about-migrationcontainer)
+2. [Features](#features)
+3. [Use of Migration Containers](#use-of-migration-containers)
+4. [Background](#background)
+
+# 1. About MigrationContainer
+MigrationContainer is a C# serialization framework based on [Marc Gravell's Implementation](https://github.com/mgravell/protobuf-net) of Google Protocol Buffers.  It aims to create container files imaging file systems and meta data from various sources for one of following purposes:
 
 
-<br>
 
-# 1. How to use MigrationContainer
-This section provides you with all neccessary information to start using the MigrationContainer framework. Start reading here 
-if you are new to this framework. Note that even though MigrationContainer currently only runs on Windows platforms, **you can still perform migrations targeting non-Windows environments**. 
+- Data Migration
+- Creating system snapshots, e.g. backups of user accounts
 
-**How?** Access your data remotely (e.g. SMB, HTTP, etc.) through a Windows machine running MigrationContainer and export the container's contents to the target system.
 
-## 1.1 Basics
+
+Still not clear about the purpose of MigrationContainer? Imagine following scenario:
+
+You run a cloud storage solution and plan to change your system's architecture, e.g. by switching from an NTFS based file system to an Amazon S3 hosted storage. This would require the migration of existing user accounts to the new environment. More precisely this would require:
+
+
+
+- Backup of all account related information residing in various systems, e.g. Active Directory, database
+- Backup of all files related meta data such as *Alternate Data Streams*, *Junction Points*, creation date, etc.
+- Backup of the folder hierarchy in a user's storage
+- Import of all mentioned information/data to the new environment
+
+
+
+# 2. Features
+
+- Multi or single-part container files with configurable file size
+
+* Mapping of entire directory hierarchies
+* Powered by [Google Protocol Buffers](https://developers.google.com/protocol-buffers/)
+  * fast & powerful serializer 
+  * extensible container format
+  * backwards-compatible container format
+* Support for NTFS Alternate Data Streams & Junction Points
+
+# 3. Use of Migration Containers
+
 With MigrationContainer you can create and access physical *migration containers*. Each of these consists of two logical units: 
 
-1. The header-section describing the container’s contents and providing important meta-information cruicial to the migration procedure.
-2. The body containing the actual data to be migrated.
+1. The **header** section describing the container’s contents and providing important meta-information cruicial to the migration procedure.
+2. The **body** containing the actual data to be migrated.
 
 If you are planning to access or even create containers outside this project, you will need to make yourself familiar with the  container's specifications. See the second part of this wiki: [Container Format Specification](#2-container-format-specification) for more details.
 
-## 1.2 Container Types
+## 3.1 Container Types
 MigrationContainer provides two basic types of containers:
 
-1. File Containers
-2. and DirectoryContainers
+1. `NtfsFileContainer` : Creates an image of a single NTFS file and its meta data.
+2. `NtfsDirectoryContainer`: Creates an image of an entire NTFS directory including all files and subdirectories.
+
+## 3.2 Extending Container Types
+
+**Defining a New Container Type**
+
+All types of containers must inherit from the abstract class` MigrationContainer<TChild, THeader, TBody>`, which provides the basic functionality for (de-)serialization.
+
+`TChild`: Used to implement the [Curiously recurring template pattern](https://en.wikipedia.org/wiki/Curiously_recurring_template_pattern). In other words, this should be the type of the container you want to implement.
+
+`THeader`: A type inheriting from `IFileHeader`, which specifies the basic functionality header describing a file's meta data. Note that `DirectoryHeaders` are a special type of `FileHeaders`.
+
+`TBody`: A type inheriting from `IContainerBody`. It provides the functionality for access and (de-)serialization of content stored in a container's body. For more details on a migration container's format see the [container format specification]().
+
+Also note that each container class should be decorated with the `ContainerMetaDescription` attribute to specify the format's file extension.
 
 
-### 1.3 Extending Container Types
+
+**Registering a Container Type to the Protobuf Type Hierarchy**
+
+For proper (de-)serialization of class hierarchies protobuf requires to assign a unique number to each type called *tag*. For that puprose the `ProtoConfiguration` class provides the `LargestTagInUse` property to keep track of this number.  To register your new container type to the existing container hierarchy, you need to use one of following methods:
+
+- `AddSubType(Type basetype, Type derivedType, int protoTag)`
+- `AddSubTypeForGenericBaseType(Type genericBaseType, Type baseBaseType, Type derivedType, int protoTag)`
+
+Use `LargestTagInUse + 1` as `protoTag` when registering a new type. The property is updated automatically, on successful registration. For more information read the method's respective XML-doc.
+
+It is important that you perform this registration for all of your types at startup of your program, **BEFORE** you any of your types is attempted to be initialized (caution: static variables). Here is an example how you could accomplish this:
+
+
+
+    /// <summary>
+    ///     Helper class for establishing a consistent hierarchy of ProtoHeaders that are provided by this project.
+    /// </summary>
+    public class MyProtoInheritance
+    {
+        private static MyProtoInheritance _instance;
+        private static MyProtoInheritance Instance => _instance ?? (_instance = new MyProtoInheritance());
+    
+        private MyProtoInheritance()
+        {
+            AddSubTypes();
+        }
+    
+        /// <summary>
+        ///     Initializes the protobuf inheritance hierarchy for all ProtoHeaders defined by this project if called for the first
+        ///     time. Subsequent calls have no effect.
+        /// </summary>
+        public static void Initialize()
+        {
+            // adds all subtypes to inheritance hierarchy
+            var foo = Instance;
+        }
+    
+        private void AddSubTypes()
+        {
+            // content headers
+            ProtoConfiguration.Instance.AddSubType(typeof(AlternateStreamHeader),
+                                                   typeof(FileVersionHeader),
+                                                   ProtoConfiguration.Instance.LargestTagInUse + 1);
+            ProtoConfiguration.Instance.AddSubType(typeof(FileHeader), typeof(NtfsStorageFileHeader), ProtoConfiguration.Instance.LargestTagInUse + 1);
+    
+            ProtoConfiguration.Instance.AddSubTypeForGenericBaseType(
+                typeof(DirectoryHeader<NtfsStorageDirectoryHeader, NtfsStorageFileHeader, NtfsStorageFile, NtfsStorageDirectory>),
+                typeof(FileHeader),
+                typeof(NtfsStorageDirectoryHeader),
+                ProtoConfiguration.Instance.LargestTagInUse + 1);
+
+
+            // other headers
+            ProtoConfiguration.Instance.AddSubType(typeof(ProtoHeader), typeof(StorageHeader), ProtoConfiguration.Instance.LargestTagInUse + 1);
+            ProtoConfiguration.Instance.AddSubType(typeof(ProtoHeader), typeof(FileCommentHeader), ProtoConfiguration.Instance.LargestTagInUse + 1);
+        }
+    }
+## 3.3 Exporting Data (Creating Containers)
 
 **TODO**
 
-## 1.4 Exporting Data (Creating Containers)
+## 3.4 Importing Data (Extracting Data From Containers)
 
 **TODO**
 
-## 1.5 Importing Data (Extracting Data From Containers)
+# 4. Background
 
-**TODO**
+This framework is the result of a request made by [Teamplace](https://www.teamplace.net/en/). Simultaneously it also served as topic for my bachelor's [thesis](https://drive.google.com/open?id=0B_-vg-Ca4cDReUQ5LTZvWk0zemc). With kind permission of Teamplace the main framework is now released to the public. 
 
-<br>
-<br>
+Probably MigrationContainer could be converted into a Mono or DNX project to be used on further platforms, not only Windows as currently.
 
-
-# 2. Container Format Specification
-This section is important if you want to want to work with [migration containers](#container-types) outside the MigrationContainer framework. It provides all neccessary information to properly serialize containers and how to access their contents.
-
-## Single-Part Containers
-The following figure depicts the basic structure of an unparted migration container, which is represented by a single physical file: 
-
-<br>
-
-![single part format](http://s27.postimg.org/i82nwkrkz/single_part_format.png)
-
-<br>
-
-|Header Name| Description |
-|:-----------|------------|
-| StartHeader | The StartHeader serves as entry point to the container. It provides all necessary information to initiate further processing.|
-| ContentHeader | Provides all required information for retrieval and restoration of thecontainer’s contents. It holds the content’s meta data - This is whereall file attributes and directory hierarchies are stored.|
-| ApplicationHeader | The ApplicationHeaders are optional. A container may hold an arbitrary number of these, however they always must be located in between the ContentHeader and the body. The ApplicationHeaders are meant to contain additional information which is not directly related to the content, but still required for the proper integration of data into the target system - This is where all account related information are stored. |
-| Body | Contains all the binary data to be carried. It does not contain any meta data - This is where all files and versions are stored |
-
-<br>
-
-The `Start`- and `ContentHeader` contain a set of predefined fields, which serve to provide all necessary information to properly process and interpret the container’s content. All implementations of migration containers must strictly comply with these:
-
-<br>
-
-|Field Name| Description |
-|:-----------|------------|
-|MagicNumbers| A fixed byte sequence, positioned at the very beginning of the container.|
-|Md5Hash| Contains the the calculated MD5 hash of the entire container file excluding the *MagicNumbers* and of course the hash itself.|
-|ContainerID| A byte sequence uniquely identifying a migration container.|
-|PartNumber| The part number of the current container file.|
-|Parts| The number of files a container consists of.|
-|NextHeaderLength| The length of the subsequent header.|
-|ContentLength| The length of the associated content inside the container’s body.|
-|ContentOffset| The content’s distance to the body’s start position.|
-|OriginalName| The original identifier that was used for the content on the source system.|
-
-<br>
-
-The *MagicNumbers* are used for distinct and quick identification of a container file without being forced to analyse thee entire binary structure. The *Md5Hash* is used to detect corruptions to the container file. The *ContainerID* , *PartNumber* and *Parts* fields are required for parted container files to associate all related parts. This also makes
-the container immune to errors based to corrupted file names. The fields *NextHeaderLength*, *ContentLength* and *ContentOffset* are required for (de-)serialization and content allocation. For more information on these please refer to [section 4.3 Serialization of my thesis](https://drive.google.com/open?id=0B_-vg-Ca4cDReUQ5LTZvWk0zemc).
-
-<br>
-
-## Multi-Part Containers
-Due to the limitations of file systems or network transport a migration container may need to be split into chunks. The following picture illustrates how this is accomplished:
-
-<br>
-
-![multipart format](http://s8.postimg.org/co6e8ljdx/multipart_format.png)
-
-The partition of migration containers must follow a few simple rules in order to preserve its functionality:
-
-1. All headers including the `ApplicationHeaders` must fit into a single file. This means, that the maximum allowed header size must not be smaller than the overall length of these headers.
-2. Every subsequent file with a part number greater than 1 must also have a `StartHeader` to be uniquely identified.
-3. Content that does not entirely fit into a container file must be continued in the subsequent container file.
-
-**Why is that?**
-The file containing the `Content`- and `ApplicationHeaders` is called the *main part*, since it provides all required information to process the container. It always has the part number 0 and does not have any numbers in its file extension. In cases where an extremely low file size is chosen, the main part does not have a body, because it did not fit. Then the content is simply put into the next container file. All other parts except the *main part* are called *related parts*. In contrast to the *main part* their file extension always contains a part number. From the technical point of view this actually not required, since the number is also contained inside the `StartHeader`. However it makes non-programmatic management of parted containers easier and thus increases usability when the part number is exposed. The presence of the `StartHeader` in each file is required for several reasons. First of all it allows to identify a file as part of a certain container by its `ContainerID`. The part number allows to arrange and read all parts in the correct order and the MD5 hash allows to determine corruption of data for each part individually. This also reduces the effort of troubleshooting, because it allows narrowing down the number of faulty parts.
+More details on MigrationContainer's background, its use and the underlying container format can be found in the wiki or the [thesis](https://drive.google.com/open?id=0B_-vg-Ca4cDReUQ5LTZvWk0zemc) itself.
