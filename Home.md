@@ -26,7 +26,7 @@ You run a cloud storage solution and plan to change your system's architecture, 
 - Backup of the folder hierarchy in a user's storage
 - Import of all mentioned information/data to the new environment
 
-
+Probably MigrationContainer could be converted into a Mono or DNX project to be used on further platforms, not only Windows as currently.
 
 # 2. Features
 
@@ -136,8 +136,4 @@ It is important that you perform this registration for all of your types at star
 
 # 4. Background
 
-This framework is the result of a request made by [Teamplace](https://www.teamplace.net/en/). Simultaneously it also served as topic for my bachelor's [thesis](https://drive.google.com/open?id=0B_-vg-Ca4cDReUQ5LTZvWk0zemc). With kind permission of Teamplace the main framework is now released to the public. 
-
-Probably MigrationContainer could be converted into a Mono or DNX project to be used on further platforms, not only Windows as currently.
-
-More details on MigrationContainer's background, its use and the underlying container format can be found in the wiki or the thesis itself.
+This framework is the result of a request made by [Teamplace](https://www.teamplace.net/en/). Simultaneously it also served as topic for my bachelor's [thesis](https://drive.google.com/open?id=0B_-vg-Ca4cDReUQ5LTZvWk0zemc). With kind permission of Teamplace the main framework is now released to the public.
