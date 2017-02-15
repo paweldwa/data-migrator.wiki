@@ -38,7 +38,7 @@ Run following commands in the context of this directory: `~\Project.Test\data\di
     type StreamInfo.cs > test.jpg:stream1
     type FileStreams.cs > test.jpg:stream2
 
-Junction Points
+## Junction Points
 
 Run following commands in the context of this directory: `~\Project.Test\data\dirs\complex ntfs`
 
