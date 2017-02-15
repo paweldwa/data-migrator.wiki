@@ -1,10 +1,10 @@
 # Table of Contents
 1. [How to use MigrationContainer](#1-how-to-use-migrationcontainer)
-  - [The Basics](#the-basics)
-  - [Container Types](#container-types)
-  - [Extending Container Types](#extending-container-types)
-  - [Exporting Data (Creating Containers)](#exporting-data-creating-containers)
-  - [Importing Data (Extracting Data From Containers)](#importing-data-extracting-data-from-containers)
+  - [Basics](#11basics)
+  - [Container Types](#12container-types)
+  - [Extending Container Types](#13extending-container-types)
+  - [Exporting Data (Creating Containers)](#14xporting-data-creating-containers)
+  - [Importing Data (Extracting Data From Containers)](#15importing-data-extracting-data-from-containers)
 
 2. [Container Format Specification](#2-container-format-specification)
   - [Single-Part Containers](#single-part-containers)
@@ -19,7 +19,7 @@ if you are new to this framework. Note that even though MigrationContainer curre
 
 **How?** Access your data remotely (e.g. SMB, HTTP, etc.) through a Windows machine running MigrationContainer and export the container's contents to the target system.
 
-## The Basics
+## 1.1 Basics
 With MigrationContainer you can create and access physical *migration containers*. Each of these consists of two logical units: 
 
 1. The header-section describing the container’s contents and providing important meta-information cruicial to the migration procedure.
@@ -27,22 +27,22 @@ With MigrationContainer you can create and access physical *migration containers
 
 If you are planning to access or even create containers outside this project, you will need to make yourself familiar with the  container's specifications. See the second part of this wiki: [Container Format Specification](#2-container-format-specification) for more details.
 
-### Container Types
+## 1.2 Container Types
 MigrationContainer provides two basic types of containers:
 
 1. File Containers
 2. and DirectoryContainers
 
 
-### Extending Container Types
+### 1.3 Extending Container Types
 
 **TODO**
 
-## Exporting Data (Creating Containers)
+## 1.4 Exporting Data (Creating Containers)
 
 **TODO**
 
-## Importing Data (Extracting Data From Containers)
+## 1.5 Importing Data (Extracting Data From Containers)
 
 **TODO**
 
