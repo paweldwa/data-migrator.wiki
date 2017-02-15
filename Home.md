@@ -1,9 +1,9 @@
 # Table of Contents
 
-1. [About MigrationContainer](#about-migrationcontainer)
-2. [Features](#features)
-3. [Use of Migration Containers](#use-of-migration-containers)
-4. [Background](#background)
+1. [About MigrationContainer](#1-about-migrationcontainer)
+2. [Features](#2-features)
+3. [Use of Migration Containers](#3-use-of-migration-containers)
+4. [Background](#4-background)
 
 # 1. About MigrationContainer
 MigrationContainer is a C# serialization framework based on [Marc Gravell's Implementation](https://github.com/mgravell/protobuf-net) of Google Protocol Buffers.  It aims to create container files imaging file systems and meta data from various sources for one of following purposes:
@@ -46,7 +46,7 @@ With MigrationContainer you can create and access physical *migration containers
 1. The **header** section describing the container’s contents and providing important meta-information cruicial to the migration procedure.
 2. The **body** containing the actual data to be migrated.
 
-If you are planning to access or even create containers outside this project, you will need to make yourself familiar with the  container's specifications. See the second part of this wiki: [Container Format Specification](#2-container-format-specification) for more details.
+If you are planning to access or even create containers outside this project, you will need to make yourself familiar with the  container's specifications. See the second part of this wiki: [[Container Format | Container-Format]] for more details.
 
 ## 3.1 Container Types
 MigrationContainer provides two basic types of containers:
@@ -140,4 +140,4 @@ This framework is the result of a request made by [Teamplace](https://www.teampl
 
 Probably MigrationContainer could be converted into a Mono or DNX project to be used on further platforms, not only Windows as currently.
 
-More details on MigrationContainer's background, its use and the underlying container format can be found in the wiki or the [thesis](https://drive.google.com/open?id=0B_-vg-Ca4cDReUQ5LTZvWk0zemc) itself.
+More details on MigrationContainer's background, its use and the underlying container format can be found in the wiki or the thesis itself.
