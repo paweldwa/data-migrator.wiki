@@ -46,7 +46,7 @@ With MigrationContainer you can create and access physical *migration containers
 1. The **header** section describing the container’s contents and providing important meta-information cruicial to the migration procedure.
 2. The **body** containing the actual data to be migrated.
 
-If you are planning to access or even create containers outside this project, you will need to make yourself familiar with the  container's specifications. See the second part of this wiki: [[Container Format | Container-Format]] for more details.
+If you are planning to access or even create containers outside this project, you will need to make yourself familiar with the  container's specifications. See the second following wiki page for more details: [[Container Format | Container-Format]].
 
 ## 3.1 Container Types
 MigrationContainer provides two basic types of containers:
